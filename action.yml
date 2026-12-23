@@ -1,0 +1,22 @@
+name: GitHub Night City
+description: Render a GitHub contribution calendar and streaks as an animated pixel-art skyline.
+inputs:
+  username:
+    description: GitHub username to display
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token for the GitHub GraphQL API
+    default: ${{ github.token }}
+outputs:
+  svg:
+    description: Relative path to the generated SVG
+    value: assets/night-city.svg
+runs:
+  using: composite
+  steps:
+    - name: Draw the skyline
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.username }}
+        GH_TOKEN: ${{ inputs.token }}
+      run: python3 "$GITHUB_ACTION_PATH/night_city.py"
