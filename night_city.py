@@ -78,7 +78,7 @@ def render(history):
          f'<title>{summary[0][0]} all time, {summary[1][0]} current streak, {summary[2][0]} longest streak. {sum(values)} contributions from {dates[0]} to {dates[-1]}. Peak: {max(values)}</title>',
          '<rect width="960" height="630" fill="#101427"/>',
          """<style>
-@keyframes ride{from{transform:translateX(-240px)}to{transform:translateX(960px)}}
+@keyframes ride{from{transform:translateX(-384px)}to{transform:translateX(1056px)}}
 @keyframes wag{0%,50%{transform:translateY(0)}51%,100%{transform:translateY(-3px)}}
 @keyframes glint{0%,100%{opacity:.36}50%{opacity:1}}
 @keyframes trail{0%,68%{opacity:0;transform:translate(110px,-19px)}72%{opacity:1}85%,100%{opacity:0;transform:translate(-140px,19px)}}
@@ -260,23 +260,50 @@ def render(history):
     svg.append('</g>')
     box(62,222,898,5,'#161d34')
     svg.append('<g transform="translate(0 5)">')
-    box(0,228,960,28,'#161d34')
+    # Elevated maglev, with a moving reflection on the fixed rail.
+    box(0,228,960,28,'#0c1026')
     box(62,217,898,2,'#7c7296')
     for x in range(0,960,58):
-        box(x,256,8,12,'#363951')
-        box(x-4,256,16,4,'#363951')
-    svg.append('<g id="train">')
-    for k in range(3):
-        x=80*k
-        box(x,231,77,19,cream)
-        box(x+3,229,71,2,'#9d9cad')
-        box(x,244,77,4,'#f06e49')
-        for j in range(8):
-            box(x+3+9*j,234,7,7,'#ffe298' if j%3 else '#454661')
-        for dx in [8,58]:box(x+dx,250,12,3,'#090d17')
-    box(235,243,3,3,'#fffadb')
-    svg.append('</g>')
-    box(0,253,960,4,'#605d77')
+        box(x,256,8,12,'#282e4f')
+        box(x-4,256,16,4,'#3d4366')
+        box(x+1,258,2,8,'#484c78')
+        box(x+26,255,7,2,'#886aaf')
+    box(0,253,960,2,'#596697')
+    add("""<defs>
+    <linearGradient id="wake"><stop stop-color="#ec338d" stop-opacity="0"/><stop offset="1" stop-color="#ff64ab"/></linearGradient>
+    <linearGradient id="beam"><stop stop-color="#66faff"/><stop offset="1" stop-color="#58cfff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="underglow"><stop stop-color="#764ac9" stop-opacity="0"/><stop offset=".55" stop-color="#9558ff"/><stop offset=".9" stop-color="#48d2ff"/><stop offset="1" stop-color="#48d2ff" stop-opacity="0"/></linearGradient>
+    </defs><g id="train">""")
+    box(-84,243,97,2,'url(#wake)')
+    box(-49,247,75,1,'url(#wake)')
+    box(-26,252,358,2,'url(#underglow)')
+    box(312,244,68,2,'url(#beam)')
+    box(308,247,43,1,'url(#beam)')
+    box(20,235,268,12,'#545188')
+    for x in (17,109,201):
+        box(x,230,89,19,'#343167')
+        box(x+2,228,83,2,'#8881bf')
+        box(x,232,89,10,'#141934')
+        box(x+1,243,87,2,'#49efff')
+        box(x+4,249,81,2,'#12122c')
+        box(x+6,249,23,1,'#d762ff')
+        box(x+57,249,23,1,'#d762ff')
+        for j in range(9):
+            xx=x+4+j*9
+            if j in (1,7):
+                box(xx-1,231,8,17,'#56508d')
+                box(xx,234,5,6,'#d6e9ff')
+                box(xx+2,233,1,15,'#1f2243')
+            else:
+                box(xx,234,6,6,'#5067bf')
+                box(xx,234,6,4,['#6cdbff','#a797ef','#b6faff'][j%3])
+        box(x+37,227,21,1,'#d487fb')
+    add("""<path fill="#6d6db0" d="M17 230H12v3H8v4H4v3H0v7h5v2h12zM286 228h9v2h5v2h4v3h4v3h5v2h5v2h5v2h4v3h-5v2h-36z"/>
+    <path fill="#181d43" d="M289 231h7v2h5v3h4v3h4v2h-20zM17 233h-4v3H9v3H6v2h11z"/>
+    <path fill="#64ebff" d="M286 243h21v-2h7v2h-5v2h-23zM294 232h4v2h3v2h-4v-2h-3z"/>
+    <path fill="#ebffff" d="M311 244h13v2h-13z"/>
+    <path fill="#ff609b" d="M0 243h14v2H0zM13 230h9v2h-9z"/>
+    </g>""")
     svg.append('</g>')
     for i in range(30):
         if i in (0,7,14,21,29):
